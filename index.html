@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinTrack Pro | Competition Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="navbar">
+            <div class="logo">
+                <i class="fas fa-chart-pie"></i> Fin<span>Track</span>
+            </div>
+            <div class="action-btns">
+                <button class="btn btn-income" onclick="openModal('income')">
+                    <i class="fas fa-plus"></i> Add Income
+                </button>
+                <button class="btn btn-expense" onclick="openModal('expense')">
+                    <i class="fas fa-minus"></i> Add Expense
+                </button>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <div class="welcome-text">
+                <h1>Financial Overview</h1>
+                <p id="current-date"></p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card balance-card">
+                    <span class="label">Total Balance</span>
+                    <h2 id="balance">$0.00</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="label">Monthly Income</span>
+                    <h2 id="money-plus" class="text-green">+$0.00</h2>
+                </div>
+                <div class="stat-card">
+                    <span class="label">Monthly Expense</span>
+                    <h2 id="money-minus" class="text-red">-$0.00</h2>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-box main-chart">
+                    <h3>Balance Trend</h3>
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <div class="chart-box doughnut-box">
+                    <h3>Spending by Category</h3>
+                    <div class="canvas-wrapper">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <section class="history">
+                <div class="history-header">
+                    <h3>Recent Transactions</h3>
+                    <button id="export-btn" class="btn-text">Export CSV <i class="fas fa-download"></i></button>
+                </div>
+                <ul id="list" class="list"></ul>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Transaction</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="transaction-form">
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="text" placeholder="e.g., Monthly Salary" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="amount" step="0.01" placeholder="0.00" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="category">
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food & Groceries</option>
+                        <option value="Bills">Bills & Utilities</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Save Transaction</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <footer>
+  <p>Developed by Antra and Renuka</p>
+</footer>
+
+</body>
+</html>
